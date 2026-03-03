@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diplôme Tana</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9ad5, #ffd6f6);
+}
+
+.page {
+  display: none;
+  padding: 40px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background-color: hotpink;
+  color: white;
+  margin-top: 20px;
+}
+
+button:hover {
+  background-color: deeppink;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.emoji-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.emoji {
+  font-size: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.emoji.clicked {
+  opacity: 0.3;
+  transform: scale(0.8);
+}
+
+.diploma {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin: 30px auto;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Veux-tu devenir la plus grande Tana de la Terre ?</h1>
+  <button onclick="nextPage(2)">Ouiiii 💅</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Entre ton joli petit prénom de Tana</h1>
+  <input type="text" id="prenom" placeholder="Ton prénom ici">
+  <br>
+  <button onclick="saveName()">Continuer</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1 id="interestTitle"></h1>
+
+  <div class="emoji-container" id="emojiContainer">
+    <div class="emoji">💄</div>
+    <div class="emoji">🪞</div>
+    <div class="emoji">💅</div>
+    <div class="emoji">👠</div>
+    <div class="emoji">👗</div>
+    <div class="emoji">🩱</div>
+    <div class="emoji">🕶️</div>
+    <div class="emoji">🏖️</div>
+    <div class="emoji">💍</div>
+    <div class="emoji">📿</div>
+    <div class="emoji">👛</div>
+    <div class="emoji">✨ Gossip ✨</div>
+  </div>
+
+  <p id="validationMessage"></p>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <h1>Bravo Tana 💖</h1>
+  <button onclick="generateDiploma()">Clique ici pour recevoir ton diplôme 🎓</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+  <div class="diploma">
+    <h1>Diplôme de la plus grande Tana du monde</h1>
+    <h2 id="diplomaName"></h2>
+    <p id="diplomaDate"></p>
+    <p>Est officiellement récompensée pour son niveau exceptionnel de Tana attitude, glamour et gossip 💋✨</p>
+  </div>
+</div>
+
+<script>
+
+let userName = "";
+let clickedCount = 0;
+
+function nextPage(pageNumber) {
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  document.getElementById("page" + pageNumber).classList.add('active');
+}
+
+function saveName() {
+  const input = document.getElementById("prenom").value.trim();
+  if (input === "") {
+    alert("Entre ton prénom 💅");
+    return;
+  }
+  userName = input;
+  document.getElementById("interestTitle").innerText =
+    "Quels sont tes centres d'intérêt de Tana préférée, " + userName + " ?";
+  nextPage(3);
+}
+
+const emojis = document.querySelectorAll(".emoji");
+
+emojis.forEach(emoji => {
+  emoji.addEventListener("click", () => {
+    if (!emoji.classList.contains("clicked")) {
+      emoji.classList.add("clicked");
+      clickedCount++;
+      if (clickedCount === emojis.length) {
+        setTimeout(() => nextPage(4), 800);
+      }
+    }
+  });
+});
+
+function generateDiploma() {
+  const today = new Date();
+  const dateString = today.toLocaleDateString("fr-FR");
+
+  document.getElementById("diplomaName").innerText = userName;
+  document.getElementById("diplomaDate").innerText = "Décerné le " + dateString;
+  nextPage(5);
+}
+
+</script>
+
+</body>
+</html>
